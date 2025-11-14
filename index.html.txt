@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Cacao</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f7f3ec;
+        }
+
+        /* ------ HEADER ------ */
+        header {
+            background: #3b240c;
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 12px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ------ HERO ------ */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1606312619070-3c56b82ce5ac?auto=format&fit=crop&w=1500&q=80')
+                        center/cover no-repeat;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 2px 2px 4px black;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 600px;
+        }
+
+        /* ------ PRODUCTOS ------ */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px;
+        }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .producto {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform .2s;
+        }
+
+        .producto:hover {
+            transform: scale(1.03);
+        }
+
+        .producto img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .producto-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .producto-info h3 {
+            margin: 0 0 10px;
+        }
+
+        .producto-info button {
+            background: #3b240c;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .producto-info button:hover {
+            background: #593717;
+        }
+
+        /* ------ CARRITO ------ */
+        #carrito-panel {
+            position: fixed;
+            right: -350px;
+            top: 0;
+            width: 350px;
+            height: 100%;
+            background: white;
+            box-shadow: -4px 0 10px rgba(0,0,0,0.2);
+            transition: right .3s;
+            padding: 20px;
+            z-index: 20;
+        }
+
+        #carrito-panel.open {
+            right: 0;
+        }
+
+        #carrito-lista li {
+            margin: 10px 0;
+        }
+
+        #carrito-total {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .btn-carrito {
+            background: #ffb300;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            color: #3b240c;
+            font-weight: bold;
+        }
+
+        .btn-carrito:hover {
+            background: #ffca28;
+        }
+
+        /* ------ FOOTER ------ */
+        footer {
+            background: #3b240c;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ---------------- HEADER ---------------- -->
+<header>
+    <h1>CacaoDelicia</h1>
+    <nav>
+        <a href="#">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#">Contacto</a>
+    </nav>
+    <div class="btn-carrito" onclick="toggleCarrito()">🛒 Carrito</div>
+</header>
+
+<!-- ---------------- HERO ---------------- -->
+<div class="hero">
+    <h2>Delicias de Cacao Artesanal</h2>
+    <p>Sabores auténticos elaborados con cacao 100% natural. Calidad, tradición y dulzura.</p>
+</div>
+
+<!-- ---------------- PRODUCTOS ---------------- -->
+<div class="container" id="productos">
+    <h2>Nuestros Productos</h2>
+
+    <div class="productos">
+
+        <!-- Producto 1 -->
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1615485737453-8a9962c011b9?auto=format&fit=crop&w=900&q=80" alt="Mermelada de Cacao">
+            <div class="producto-info">
+                <h3>Mermelada de Cacao</h3>
+                <p>Una mezcla suave, dulce y con aroma intenso a cacao artesanal.</p>
+                <strong>$5.00</strong><br><br>
+                <button onclick="agregarCarrito('Mermelada de Cacao', 5)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <!-- Producto 2 -->
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?auto=format&fit=crop&w=900&q=80" alt="Dulces de Cacao">
+            <div class="producto-info">
+                <h3>Dulces de Cacao</h3>
+                <p>Dulces tradicionales con un sabor profundo a cacao y textura suave.</p>
+                <strong>$3.50</strong><br><br>
+                <button onclick="agregarCarrito('Dulces de Cacao', 3.5)">Agregar al carrito</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ---------------- CARRITO ---------------- -->
+<div id="carrito-panel">
+    <h2>Carrito</h2>
+    <ul id="carrito-lista"></ul>
+    <p id="carrito-total">Total: $0.00</p>
+    <button onclick="toggleCarrito()">Cerrar</button>
+</div>
+
+<!-- ---------------- FOOTER ---------------- -->
+<footer>
+    © 2025 CacaoDelicia — Productos artesanales de cacao
+</footer>
+
+<script>
+    let total = 0;
+
+    function toggleCarrito() {
+        document.getElementById("carrito-panel").classList.toggle("open");
+    }
+
+    function agregarCarrito(nombre, precio) {
+        const lista = document.getElementById("carrito-lista");
+        const item = document.createElement("li");
+        item.textContent = `${nombre} - $${precio.toFixed(2)}`;
+        lista.appendChild(item);
+
+        total += precio;
+        document.getElementById("carrito-total").textContent = "Total: $" + total.toFixed(2);
+
+        toggleCarrito();
+    }
+</script>
+
+</body>
+</html>
